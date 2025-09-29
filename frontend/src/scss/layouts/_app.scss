@@ -1,0 +1,77 @@
+// =============================================================================
+// App Layout - Main application structure with dashboard support
+// =============================================================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.app {
+  @include flex-column;
+  height: 100vh;
+  position: relative;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  background: $bg-primary;
+  position: relative;
+  
+  // Default content padding for non-dashboard pages
+  &:not(.dashboard-content) {
+    padding: $spacing-8;
+  }
+  
+  // Special handling for dashboard - no default padding
+  .dashboard {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+  }
+}
+
+// Enhanced header for better integration
+.header {
+  position: relative;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+// Enhanced sidebar for better integration  
+.sidebar {
+  position: relative;
+  z-index: 90;
+  backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+// Responsive Layout
+@include mobile-down {
+  .main-content {
+    flex-direction: column;
+  }
+  
+  .content {
+    &:not(.dashboard-content) {
+      padding: $spacing-4;
+    }
+  }
+  
+  // On mobile, sidebar and header should overlay the dashboard
+  .sidebar,
+  .header {
+    position: relative;
+    z-index: 200;
+  }
+}

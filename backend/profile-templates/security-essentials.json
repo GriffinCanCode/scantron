@@ -1,0 +1,59 @@
+{
+  "name": "security-essentials",
+  "description": "Critical security vulnerabilities and exposed secrets - improved patterns with better precision",
+  "patterns": [
+    {
+      "name": "exposed-secrets",
+      "regex": "(?i)(password|secret|key|token|auth)\\s*[=:]\\s*[\"'`](?!.*(?:placeholder|example|test_|your_|replace|todo|fixme|xxx|dummy|sample|mock))[a-zA-Z0-9_\\-\\.@#$%^&*()+=]{12,}[\"'`]",
+      "description": "🔐 CRITICAL: Hardcoded secrets and API keys (excludes obvious placeholders)",
+      "flags": ["g", "i"]
+    },
+    {
+      "name": "sql-injection",
+      "regex": "(?i)(SELECT|INSERT|UPDATE|DELETE)\\s+[^\"']*\\$\\{[^}]*\\}|\\+\\s*[\"'][^\"']*\\$\\{|[\"'][^\"']*\\s*\\+\\s*[a-zA-Z_][a-zA-Z0-9_]*\\s*\\+|f[\"'][^\"']*\\{[a-zA-Z_][a-zA-Z0-9_]*\\}[^\"']*WHERE",
+      "description": "💉 HIGH: SQL injection vulnerability patterns (improved to avoid false positives)",
+      "flags": ["g", "i"]
+    },
+    {
+      "name": "xss-vulnerabilities",
+      "regex": "\\.(innerHTML|outerHTML)\\s*[=:]\\s*(?![\"'][^\"']*<[^>]*>[^\"']*[\"'])[^;]*(?:user|input|param|request|\\$|\\+)|document\\.write\\s*\\([^)]*(?:user|input|param|request|\\$|\\+)|\\beval\\s*\\([^)]*(?:user|input|param|request)|dangerouslySetInnerHTML\\s*:\\s*\\{\\s*__html\\s*:",
+      "description": "🕸️ HIGH: Cross-site scripting (XSS) vulnerabilities with user input",
+      "flags": ["g"]
+    },
+    {
+      "name": "weak-crypto",
+      "regex": "\\b(MD5|SHA1|DES|3DES|RC4)\\s*\\(|\\.(md5|sha1)\\s*\\(|crypto\\.(createHash|createCipher)\\s*\\(\\s*[\"'](md5|sha1|des)",
+      "description": "🔓 MEDIUM: Weak cryptographic algorithms",
+      "flags": ["g"]
+    },
+    {
+      "name": "path-traversal",
+      "regex": "(?:[\"'`][^\"'`]*|\\w+\\s*=\\s*[\"'`][^\"'`]*)(?:\\.\\./|\\.\\\\\\.\\.\\\\)+|path\\.join\\s*\\([^)]*\\.\\..|req\\.params\\.[^\\s]*\\+[^\\s]*path",
+      "description": "📁 HIGH: Path traversal vulnerabilities",
+      "flags": ["g"]
+    },
+    {
+      "name": "command-injection",
+      "regex": "(exec|system|shell_exec|eval|os\\.system|subprocess\\.(call|run|Popen))\\s*\\([^)]*[\\$`]\\{[^}]*\\}|[\"'][^\"']*\\$\\{[^}]*\\}[^\"']*(?:exec|system|cmd)",
+      "description": "⚡ CRITICAL: Command injection vulnerabilities",
+      "flags": ["g"]
+    },
+    {
+      "name": "unvalidated-redirects",
+      "regex": "redirect\\s*\\(\\s*(?:request\\.|params\\.|\\$_GET\\[|\\$_POST\\[)|window\\.location\\s*=\\s*(?:user|request|param)",
+      "description": "🔀 HIGH: Unvalidated redirects and forwards",
+      "flags": ["g"]
+    },
+    {
+      "name": "missing-csrf-protection",
+      "regex": "<form[^>]*method\\s*=\\s*[\"']post[\"'][^>]*>(?![\\s\\S]*csrf)",
+      "description": "🛡️ MEDIUM: Forms without CSRF protection",
+      "flags": ["g", "i"]
+    }
+  ],
+  "file_filter": {
+    "extensions": ["js", "ts", "jsx", "tsx", "py", "php", "rb", "java", "c", "cpp", "cs", "go", "rs"],
+    "exclude_patterns": ["node_modules", "vendor", "dist", "build", ".git", "**/test/**", "**/spec/**", "**/mock/**"],
+    "max_size": 1048576
+  }
+}

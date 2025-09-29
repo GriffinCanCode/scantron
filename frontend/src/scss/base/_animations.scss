@@ -1,0 +1,375 @@
+// =============================================================================
+// Animation Framework - GSAP-Compatible Base Animations
+// =============================================================================
+
+@use 'variables' as *;
+
+// GSAP Animation Helper Classes
+.gsap-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.gsap-reveal {
+  opacity: 1;
+  visibility: visible;
+}
+
+// Animation-ready base classes with fallback
+.animate-fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+  
+  // Fallback - show elements after 3 seconds if GSAP hasn't animated them
+  animation: fallback-fade-in 0.1s ease-out 3s both;
+}
+
+.animate-scale-in {
+  opacity: 0;
+  transform: scale(0.9);
+  will-change: opacity, transform;
+  animation: fallback-scale-in 0.1s ease-out 3s both;
+}
+
+.animate-slide-up {
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: opacity, transform;
+  animation: fallback-slide-up 0.1s ease-out 3s both;
+}
+
+.animate-slide-left {
+  opacity: 0;
+  transform: translateX(30px);
+  will-change: opacity, transform;
+  animation: fallback-slide-left 0.1s ease-out 3s both;
+}
+
+.animate-rotate-in {
+  opacity: 0;
+  transform: rotate(10deg) scale(0.95);
+  will-change: opacity, transform;
+  animation: fallback-rotate-in 0.1s ease-out 3s both;
+}
+
+// When GSAP is ready, these classes override the initial hidden state
+.gsap-ready {
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-slide-up,
+  .animate-slide-left,
+  .animate-rotate-in {
+    animation: none; // Remove fallback animations when GSAP takes over
+  }
+}
+
+// Fallback animations
+@keyframes fallback-fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fallback-scale-in {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fallback-slide-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fallback-slide-left {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fallback-rotate-in {
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+// Sophisticated loading animations
+@keyframes sophisticatedSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes floatingBg {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  33% {
+    transform: translate(10px, -10px) rotate(1deg);
+    opacity: 0.8;
+  }
+  66% {
+    transform: translate(-8px, 8px) rotate(-1deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translate3d(0, 40px, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes expandWidth {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100px;
+  }
+}
+
+// Enhanced loading spinner
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  position: relative;
+  
+  // Add sophisticated glow effect
+  &::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent,
+      rgba(59, 130, 246, 0.1),
+      rgba(59, 130, 246, 0.3),
+      rgba(139, 92, 246, 0.3),
+      rgba(139, 92, 246, 0.1),
+      transparent
+    );
+    z-index: -1;
+    animation: sophisticatedSpin 2s linear infinite;
+  }
+  
+  // Inner pulsing core
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulseGlow 1.5s ease-in-out infinite;
+  }
+}
+
+.loading-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 50%, #581c87 100%);
+  color: white;
+  
+  .loading-text {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    opacity: 0.9;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+  }
+}
+
+// Hover states for cards with GSAP compatibility
+.glass-card,
+.scan-card,
+.profile-card {
+  transition: none; // Let GSAP handle all transitions
+  will-change: transform, box-shadow, opacity;
+  
+  // Ensure smooth transforms
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+// Text animation preparation
+.animate-text {
+  // SplitText will handle the character/word splitting
+  .char {
+    display: inline-block;
+    transform: translateY(100px) rotateX(90deg);
+    opacity: 0;
+  }
+  
+  .word {
+    display: inline-block;
+    overflow: hidden;
+  }
+  
+  .line {
+    display: block;
+    overflow: hidden;
+  }
+}
+
+// Status indicator animations
+.status-badge {
+  position: relative;
+  overflow: hidden;
+  
+  &.status-running::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    animation: shimmer 2s infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+// Page transition helpers
+.page-transition {
+  will-change: transform, opacity, filter;
+}
+
+// Sophisticated button hover states (GSAP will override)
+.btn,
+.glass-button {
+  position: relative;
+  overflow: hidden;
+  will-change: transform, box-shadow;
+  
+  // Magnetic effect preparation
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+      circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 50%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+// Enhanced card grid animations
+.stats-grid,
+.scan-grid,
+.profile-grid {
+  .glass-card {
+    // Prepare for staggered animations
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+}
+
+// Scroll-triggered elements
+.scroll-trigger {
+  opacity: 0;
+  transform: translateY(50px);
+  will-change: transform, opacity;
+}
+
+// Performance optimizations
+* {
+  // Optimize rendering for animations
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// GPU acceleration for animated elements
+.gsap-animated,
+.animate-fade-in,
+.animate-scale-in,
+.animate-slide-up,
+.animate-slide-left,
+.animate-rotate-in {
+  transform: translate3d(0, 0, 0); // Force GPU acceleration
+}

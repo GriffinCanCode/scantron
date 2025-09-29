@@ -1,0 +1,1 @@
+{"description":"Test scanning profile","created_at":1759089675763,"id":"90669940-d3ef-41d5-9530-267dac993d12","file_filter":{"exclude":["*.log"],"include":["*.txt"]},"name":"Test Profile","extractors":[],"patterns":[{"regex":"test.*regex","flags":"gi","name":"test_pattern"}],"updated_at":1759089675763}

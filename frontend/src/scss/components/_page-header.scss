@@ -1,0 +1,34 @@
+// =============================================================================
+// Page Header Components - Page titles and actions
+// =============================================================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.page-header {
+  @include flex-between;
+  margin-bottom: $spacing-8;
+  padding-bottom: $spacing-4;
+  border-bottom: 1px solid $border-light;
+}
+
+.page-header-content {
+  @include flex-column;
+}
+
+.page-title {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  color: $text-primary;
+}
+
+.page-subtitle {
+  font-size: $font-size-base;
+  color: $text-secondary;
+  margin-top: $spacing-1;
+}
+
+.page-actions {
+  display: flex;
+  gap: $spacing-3;
+}

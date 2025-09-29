@@ -1,0 +1,108 @@
+// =============================================================================
+// Table Components - Data tables and grids
+// =============================================================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+// Table Container
+.scans-table-container,
+.profiles-table-container {
+  @include card(0, $border-radius-lg);
+  overflow: hidden;
+}
+
+// Base Table
+.scans-table,
+.profiles-table {
+  @include table-base;
+}
+
+// Table Row Hovers
+.scan-row:hover,
+.profile-row:hover {
+  background: $color-gray-50;
+}
+
+// Scan/Profile Specific Styles
+.scan-id-link,
+.profile-name-link {
+  color: $color-primary-500;
+  text-decoration: none;
+  font-weight: $font-weight-medium;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.target-type {
+  font-weight: $font-weight-medium;
+  font-size: $font-size-xs;
+  text-transform: uppercase;
+  color: $text-secondary;
+}
+
+.target-path {
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+}
+
+.scan-actions,
+.profile-actions {
+  display: flex;
+  gap: $spacing-2;
+}
+
+// Profile Specific Styles
+.profile-name {
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-1;
+}
+
+.profile-id {
+  font-size: $font-size-xs;
+  color: $text-secondary;
+  font-family: $font-mono;
+}
+
+.patterns-summary,
+.filter-summary {
+  @include flex-column;
+  gap: $spacing-1;
+}
+
+.patterns-count {
+  font-weight: $font-weight-medium;
+  font-size: $font-size-sm;
+  color: $color-gray-600;
+}
+
+.patterns-preview {
+  font-size: $font-size-xs;
+  color: $text-secondary;
+}
+
+.text-muted {
+  color: $text-muted;
+  font-style: italic;
+}
+
+// Responsive Tables
+@include mobile-down {
+  .profiles-table-container,
+  .scans-table-container {
+    overflow-x: auto;
+  }
+  
+  .profiles-table,
+  .scans-table {
+    min-width: 800px;
+  }
+  
+  .profile-actions,
+  .scan-actions {
+    flex-direction: column;
+    gap: $spacing-1;
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "code-quality",
+  "description": "Code quality issues, technical debt, and maintainability concerns - improved patterns",
+  "patterns": [
+    {
+      "name": "todo-fixme",
+      "regex": "(?i)(?://|#)\\s*(TODO|FIXME|HACK|BUG|XXX)\\s*:?\\s*(?!.*(?:Handle this properly|example|test case|SHOULD BE|DETECTED|examples?))(?!\\s*-\\s*SHOULD)(?!\\s*Handle this properly)",
+      "description": "📝 Technical debt markers and incomplete work (excludes test examples)",
+      "flags": ["g", "i"]
+    },
+    {
+      "name": "debug-code", 
+      "regex": "console\\.(log|debug|info|trace)\\s*\\((?!.*(?:error|fail|exception|Error:|Failed:|critical|warning|Testing))|\\bprint\\s*\\((?!.*(?:error|fail|exception|Error:|Failed:|Request failed|Testing|configurations))|println!\\s*\\([^)]*(?:debug|test)(?![^)]*error)|debugger\\s*;|var_dump\\s*\\(|print_r\\s*\\(",
+      "description": "🐛 Debug statements that should be removed (excludes error/warning/test logs)",
+      "flags": ["g"]
+    },
+    {
+      "name": "empty-catch",
+      "regex": "catch\\s*\\([^)]*\\)\\s*\\{\\s*(?://[^\\n]*\\n|/\\*.*?\\*/)?\\s*\\}",
+      "description": "🕳️ Empty catch blocks hiding errors (including comment-only)",
+      "flags": ["g", "s"]
+    },
+    {
+      "name": "code-smells",
+      "regex": "function[^{]{200,}\\{|if\\s*\\([^)]{100,}\\)|[^\\n]{150,}\\s*&&\\s*[^\\n]{50,}",
+      "description": "👃 Code complexity and readability issues",
+      "flags": ["g"]
+    },
+    {
+      "name": "magic-numbers",
+      "regex": "(?<![a-zA-Z0-9_:.-])\\b(?!0|1|100|200|404|500|1000|2023|2024|2025|3000|5432|6379|8080|9876543210)[2-9][0-9]{2,}|[1-9][0-9]{4,}\\b(?![a-zA-Z0-9_:.-])",
+      "description": "🔢 Magic numbers that should be constants (excludes ports, dates, keys)",
+      "flags": ["g"]
+    },
+    {
+      "name": "commented-code",
+      "regex": "^\\s*//\\s*(function|class|if|for|while|return|import|const|let|var)\\s[^/]|^\\s*#\\s*(def|class|if|for|while|return|import|from)\\s[^#]",
+      "description": "💀 Commented-out code blocks",
+      "flags": ["g"]
+    }
+  ],
+  "file_filter": {
+    "extensions": ["js", "ts", "jsx", "tsx", "py", "rs", "go", "java", "php", "rb", "c", "cpp"],
+    "exclude_patterns": ["node_modules", "vendor", "dist", "build", ".git", "*.min.*", "**/spec/**", "**/test/**"],
+    "max_size": 2097152
+  }
+}

@@ -1,0 +1,1 @@
+{"name":"Test Profile","id":"b7237503-9569-4188-9ab7-d59f46cd48f3","updated_at":1759107213876,"description":"A test profile","file_filter":{"max_size":1000000,"extensions":["txt","md"]},"patterns":[{"regex":"test.*pattern","name":"test-pattern","description":"Test pattern"}],"extractors":[],"created_at":1759107213876}

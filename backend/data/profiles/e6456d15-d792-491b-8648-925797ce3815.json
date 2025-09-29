@@ -1,0 +1,1 @@
+{"name":"Integration Test Profile","id":"e6456d15-d792-491b-8648-925797ce3815","updated_at":1759089344109,"file_filter":{"exclude":["*.log"],"include":["*.txt"]},"patterns":[{"name":"password_pattern","flags":"gi","regex":"password=\\w+"}],"extractors":[],"created_at":1759089344109,"description":"Test profile for integration testing"}

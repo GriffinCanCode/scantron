@@ -1,0 +1,1 @@
+{"extractors":[],"updated_at":1759096723686,"name":"Test Profile","description":"A test profile","patterns":[{"name":"test-pattern","description":"Test pattern","regex":"test.*pattern"}],"created_at":1759096723686,"id":"d41a6fe1-e1a5-47bb-90a0-fc0b01a640c0","file_filter":{"max_size":1000000,"extensions":["txt","md"]}}

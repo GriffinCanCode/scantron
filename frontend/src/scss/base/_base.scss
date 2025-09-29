@@ -1,0 +1,104 @@
+// =============================================================================
+// Base Styles - Global Reset and Foundation
+// =============================================================================
+
+@use 'variables' as *;
+
+// CSS Reset
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: $font-primary;
+  font-size: $font-size-sm;
+  line-height: $line-height-base;
+  color: $text-primary;
+  background-color: $bg-primary;
+}
+
+#app {
+  height: 100%;
+}
+
+// Typography Base
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: $font-weight-bold;
+  line-height: 1.25;
+  margin-bottom: $spacing-2;
+}
+
+p {
+  margin-bottom: $spacing-4;
+}
+
+// Link Base
+a {
+  color: $color-primary-500;
+  text-decoration: none;
+  transition: color $transition-fast;
+  
+  &:hover {
+    color: $color-primary-600;
+    text-decoration: underline;
+  }
+}
+
+// List Base
+ul,
+ol {
+  list-style: none;
+}
+
+// Button Base
+button {
+  border: none;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+// Input Base
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+// Table Base
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+// Image Base
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// Code Base
+code,
+pre {
+  font-family: $font-mono;
+}
+
+// Focus Management
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid $color-primary-500;
+  outline-offset: 2px;
+}

@@ -1,0 +1,100 @@
+#!/usr/bin/env perl
+
+use strict;
+use warnings;
+use FindBin;
+use lib "$FindBin::Bin/../lib";
+
+use Scantron::Service::JobService;
+use Scantron::Config;
+use Getopt::Long;
+use Pod::Usage;
+
+# Command line options
+my %options = (
+    queues     => ['default'],
+    max_jobs   => 50,
+    heartbeat  => 300,
+    help       => 0,
+    man        => 0,
+);
+
+GetOptions(
+    'queues|q=s@'    => \$options{queues},
+    'max-jobs|j=i'   => \$options{max_jobs},
+    'heartbeat|h=i'  => \$options{heartbeat},
+    'help|?'         => \$options{help},
+    'man'            => \$options{man},
+) or pod2usage(2);
+
+pod2usage(1) if $options{help};
+pod2usage(-exitval => 0, -verbose => 2) if $options{man};
+
+# Parse comma-separated queue list
+if (@{$options{queues}} == 1 && $options{queues}[0] =~ /,/) {
+    $options{queues} = [split /,/, $options{queues}[0]];
+}
+
+print "Starting Scantron worker with:\n";
+print "  Queues: " . join(', ', @{$options{queues}}) . "\n";
+print "  Max jobs: $options{max_jobs}\n";
+print "  Heartbeat: $options{heartbeat}s\n";
+print "\n";
+
+# Create job service and start worker
+my $job_service = Scantron::Service::JobService->new;
+
+# Start the worker
+eval {
+    my $jobs_processed = $job_service->start_worker({
+        queues => $options{queues},
+        max_jobs => $options{max_jobs},
+        heartbeat => $options{heartbeat}
+    });
+    
+    print "Worker processed $jobs_processed jobs\n";
+};
+
+if ($@) {
+    print "Worker failed: $@\n";
+    exit 1;
+}
+
+print "Worker shut down gracefully.\n";
+exit 0;
+
+__END__
+
+=head1 NAME
+
+scantron-worker - Background job worker for Scantron
+
+=head1 SYNOPSIS
+
+scantron-worker [options]
+
+ Options:
+   --queues,-q      Comma-separated list of queues to process (default: default)
+   --max-jobs,-j    Maximum number of jobs to process before restarting (default: 50)  
+   --heartbeat,-h   Heartbeat interval in seconds (default: 300)
+   --help,-?        Brief help message
+   --man            Full documentation
+
+=head1 DESCRIPTION
+
+This script starts a background worker process that will consume jobs from the 
+Scantron job queue system. Multiple workers can be run simultaneously to handle
+increased load.
+
+=head1 EXAMPLES
+
+Start a worker for the default queue:
+  scantron-worker
+
+Start a worker for specific queues:  
+  scantron-worker --queues high,default
+
+Start a worker with custom settings:
+  scantron-worker --queues default --max-jobs 100 --heartbeat 60
+
+=cut

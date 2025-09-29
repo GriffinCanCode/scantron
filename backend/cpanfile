@@ -1,0 +1,32 @@
+requires 'Mojolicious', '9.35';
+requires 'Mojo::JSON';
+requires 'Mojo::Util';
+requires 'Type::Tiny';
+requires 'Types::Standard';
+requires 'Path::Tiny';
+requires 'YAML::XS';
+requires 'JSON::MaybeXS';
+requires 'File::Find::Rule';
+requires 'File::Slurp';
+requires 'Regexp::Common';
+requires 'Git::Repository';  # Optional - for Git repo scanning
+requires 'Parallel::ForkManager';
+requires 'IO::Async';
+requires 'Future';
+requires 'Minion';
+requires 'UUID::Tiny';
+requires 'List::Util';
+requires 'FFI::Platypus', '2.00';
+
+on test => sub {
+    requires 'Test::Mojo';
+    requires 'Test::More', '0.98';
+    requires 'Test::Deep';
+    requires 'Test::Exception';
+};
+
+on develop => sub {
+    requires 'Perl::Critic';
+    requires 'Perl::Tidy';
+    requires 'Devel::Cover';
+};

@@ -1,0 +1,30 @@
+// =============================================================================
+// Main SCSS Entry Point - Modern 2025 Architecture
+// =============================================================================
+// This file serves as the single entry point for all SCSS styles
+// using the modern @use directive instead of deprecated @import
+
+// Base Layer - Foundation styles
+@use 'base/variables';
+@use 'base/mixins';
+@use 'base/base';
+@use 'base/animations';
+
+// Layout Layer - App structure and layout components
+@use 'layouts/app';
+
+// Component Layer - Reusable UI components
+@use 'components/header';
+@use 'components/sidebar';
+@use 'components/buttons';
+@use 'components/cards';
+@use 'components/status-badges';
+@use 'components/tables';
+@use 'components/notifications';
+@use 'components/states';
+@use 'components/page-header';
+@use 'components/dashboard';
+@use 'components/scan-detail';
+@use 'components/scan-history';
+@use 'components/profiles';
+@use 'components/forms';

@@ -1,0 +1,57 @@
+// =============================================================================
+// Sidebar Component - Navigation sidebar
+// =============================================================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.sidebar {
+  width: $sidebar-width;
+  background: $bg-secondary;
+  border-right: 1px solid $border-light;
+  padding: $spacing-4 0;
+  box-shadow: $shadow-sidebar;
+}
+
+.nav-menu {
+  list-style: none;
+}
+
+.nav-item {
+  margin: 0;
+}
+
+.nav-link {
+  @include nav-link;
+}
+
+.nav-icon {
+  font-size: 1.2rem;
+}
+
+.nav-label {
+  font-weight: $font-weight-medium;
+}
+
+// Mobile Navigation
+@include mobile-down {
+  .sidebar {
+    width: $sidebar-width-mobile;
+    padding: $spacing-2 0;
+  }
+  
+  .nav-menu {
+    display: flex;
+    justify-content: space-around;
+  }
+  
+  .nav-link {
+    flex-direction: column;
+    padding: $spacing-2;
+    text-align: center;
+  }
+  
+  .nav-label {
+    font-size: $font-size-xs;
+  }
+}

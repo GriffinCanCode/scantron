@@ -1,0 +1,72 @@
+// =============================================================================
+// State Components - Loading, empty, and error states
+// =============================================================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+// Loading States
+.loading-container,
+.loading-app {
+  @include flex-center;
+  @include flex-column;
+  padding: $spacing-12;
+  color: $text-secondary;
+}
+
+.loading-spinner {
+  @include spinner;
+  margin-bottom: $spacing-4;
+}
+
+.loading-text {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+}
+
+// Empty States
+.empty-state {
+  text-align: center;
+  padding: $spacing-12 $spacing-4;
+  color: $text-secondary;
+}
+
+.empty-icon {
+  font-size: $font-size-4xl;
+  margin-bottom: $spacing-4;
+}
+
+.empty-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-2;
+  color: $color-gray-600;
+}
+
+.empty-subtitle {
+  font-size: $font-size-base;
+  margin-bottom: $spacing-6;
+}
+
+// Error States
+.error-container {
+  text-align: center;
+  padding: $spacing-12;
+  color: $color-danger-500;
+}
+
+.error-icon {
+  font-size: $font-size-3xl;
+  margin-bottom: $spacing-4;
+}
+
+.error-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-2;
+}
+
+.error-message {
+  margin-bottom: $spacing-6;
+  color: $text-secondary;
+}

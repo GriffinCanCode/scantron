@@ -1,0 +1,3 @@
+Small test file.
+Just a few lines.
+Should be included in all size filters.

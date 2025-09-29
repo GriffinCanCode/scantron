@@ -1,0 +1,1 @@
+{"patterns":[{"regex":"password=\\w+","name":"password_pattern","flags":"gi"}],"name":"Integration Test Profile","created_at":1759089675662,"id":"a3487275-c581-4f6b-b664-7506eb0465fe","description":"Test profile for integration testing","updated_at":1759089675662,"file_filter":{"exclude":["*.log"],"include":["*.txt"]},"extractors":[]}

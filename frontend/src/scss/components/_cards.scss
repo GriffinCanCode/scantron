@@ -1,0 +1,92 @@
+// =============================================================================
+// Card Components - Card layouts and styles
+// =============================================================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+// Base Card
+.card {
+  @include card;
+}
+
+// Stat Card (for dashboard)
+.stat-card {
+  @include card($spacing-6, $border-radius-lg);
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+}
+
+.stat-icon {
+  font-size: $font-size-4xl;
+  background: $color-primary-50;
+  padding: $spacing-4;
+  border-radius: $border-radius-lg;
+}
+
+.stat-content {
+  @include flex-column;
+  gap: $spacing-1;
+}
+
+.stat-value {
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-bold;
+  color: $text-primary;
+}
+
+.stat-title {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  text-transform: uppercase;
+  font-weight: $font-weight-medium;
+}
+
+// Action Card (for quick actions)
+.action-card {
+  border: 1px solid $border-light;
+  border-radius: $border-radius-md;
+  padding: $spacing-6;
+  text-align: center;
+  cursor: pointer;
+  transition: all $transition-fast;
+  
+  &:hover {
+    background: $color-gray-50;
+    border-color: $color-primary-500;
+    @include hover-lift;
+  }
+}
+
+.action-icon {
+  font-size: $font-size-4xl;
+  margin-bottom: $spacing-2;
+}
+
+.action-title {
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-2;
+}
+
+.action-description {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+// Recent Scans Card
+.recent-scans {
+  @include card($spacing-6, $border-radius-lg);
+}
+
+.section-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-4;
+  color: $text-primary;
+}
+
+// Quick Actions Card
+.quick-actions {
+  @include card($spacing-6, $border-radius-lg);
+}

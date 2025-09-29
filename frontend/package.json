@@ -1,0 +1,17 @@
+{
+  "name": "scantron-frontend",
+  "version": "1.0.0",
+  "description": "SCSS compilation for Scantron frontend with GSAP animations",
+  "scripts": {
+    "scss:dev": "sass --source-map src/scss/main.scss:public/styles.css",
+    "scss:watch": "sass --watch --source-map src/scss/main.scss:public/styles.css", 
+    "scss:build": "sass --no-source-map --style=compressed src/scss/main.scss:public/styles.css"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  },
+  "private": true
+}

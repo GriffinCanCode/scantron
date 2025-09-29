@@ -1,0 +1,58 @@
+# Elm
+elm-stuff/
+elm.js
+index.js
+main.js
+app.js
+dist/
+build/
+
+# Compiled Elm
+*.elm.js
+
+styles.css
+styles.css.map
+
+# Node.js (if using npm/yarn for tooling)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build outputs
+dist/
+build/
+.parcel-cache/
+.cache/
+
+# Development server
+.elm-spa/
+.vite/
+
+# Testing
+elm-coverage/
+tests/elm-stuff/
+
+# Bundler outputs
+bundle.js
+bundle.js.map
+main.min.js
+
+# Hot reloading
+.hot-update.*
+
+# Webpack (if used)
+webpack-stats.json
+
+# Parcel (if used)
+.parcel-cache/
+
+# Static file generation
+generated/
+
+# Local environment
+.env.local

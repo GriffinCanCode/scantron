@@ -1,0 +1,64 @@
+// =============================================================================
+// Notification Components - Toast notifications and alerts
+// =============================================================================
+
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.notifications {
+  position: fixed;
+  top: $spacing-4;
+  right: $spacing-4;
+  z-index: $z-index-modal;
+  @include flex-column;
+  gap: $spacing-2;
+}
+
+.notification {
+  @include notification($bg-secondary, $text-primary, $color-gray-300);
+}
+
+// Notification Variants
+.notification-success {
+  @include notification($color-success-50, $color-success-700, $color-success-500);
+}
+
+.notification-error {
+  @include notification($color-danger-50, $color-danger-600, $color-danger-500);
+}
+
+.notification-warning {
+  @include notification($color-warning-50, $color-warning-600, $color-warning-500);
+}
+
+.notification-info {
+  @include notification($color-info-50, $color-info-600, $color-info-500);
+}
+
+.notification-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: $spacing-2;
+}
+
+.notification-dismiss {
+  background: none;
+  border: none;
+  font-size: $font-size-xl;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity $transition-fast;
+  
+  &:hover {
+    opacity: 1;
+  }
+}
+
+// Mobile Notifications
+@include mobile-down {
+  .notifications {
+    left: $spacing-4;
+    right: $spacing-4;
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "performance",
+  "description": "Performance bottlenecks and optimization opportunities - comprehensive patterns",
+  "patterns": [
+    {
+      "name": "n-plus-one-queries",
+      "regex": "for\\s*\\([^)]*\\)\\s*\\{[^}]*\\.(query|find|fetch|execute)\\s*\\([^)]*[\"'`][^\"'`]*(?:SELECT|INSERT|UPDATE|DELETE|FROM|WHERE)[^\"'`]*[\"'`]|forEach\\s*\\([^)]*\\{[^}]*\\.(query|find|fetch)\\s*\\(",
+      "description": "🐌 N+1 query problems in loops",
+      "flags": ["g"]
+    },
+    {
+      "name": "inefficient-loops",
+      "regex": "for\\s*\\([^)]*\\)\\s*\\{[^}]*for\\s*\\([^)]*\\)\\s*\\{[^}]*for\\s*\\([^)]*\\)\\s*\\{",
+      "description": "🔄 Deeply nested loops (O(n³+) complexity)",
+      "flags": ["g"]
+    },
+    {
+      "name": "memory-leaks",
+      "regex": "setInterval\\s*\\([^,]*,\\s*[^)]*\\)(?!\\s*;\\s*(\\w+\\s*=|clearInterval))|addEventListener\\s*\\([^)]*\\)(?![\\s\\S]*removeEventListener)|new\\s+Array\\s*\\([0-9]{6,}\\)",
+      "description": "🧠 Potential memory leak patterns",
+      "flags": ["g"]
+    },
+    {
+      "name": "synchronous-operations",
+      "regex": "fs\\.(readFileSync|writeFileSync)\\s*\\(|request\\.(get|post)\\s*\\([^)]*\\)(?!\\s*\\.(then|catch|await))|\\w+\\.sync\\s*\\(\\s*[^)]*\\)(?!.*async)",
+      "description": "⏰ Blocking synchronous operations",
+      "flags": ["g"]
+    },
+    {
+      "name": "inefficient-string-concat",
+      "regex": "for\\s*\\([^)]*\\)\\s*\\{[^}]*\\w+\\s*\\+=\\s*[\"'`]|while\\s*\\([^)]*\\)\\s*\\{[^}]*\\w+\\s*\\+=\\s*[\"'`]",
+      "description": "📝 Inefficient string concatenation in loops",
+      "flags": ["g"]
+    },
+    {
+      "name": "large-data-operations",
+      "regex": "\\.map\\s*\\([^)]*\\)\\.filter\\s*\\([^)]*\\)\\.map|\\.sort\\s*\\([^)]*\\)\\s*\\.reverse\\s*\\(|Array\\s*\\([0-9]{5,}\\)",
+      "description": "📊 Inefficient large data operations",
+      "flags": ["g"]
+    }
+  ],
+  "file_filter": {
+    "extensions": ["js", "ts", "jsx", "tsx", "py", "java", "cs", "php", "rb", "go", "rs"],
+    "exclude_patterns": ["node_modules", "vendor", "**/test/**", "**/spec/**", ".git", "dist", "build"],
+    "max_size": 1048576
+  }
+}

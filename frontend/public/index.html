@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scantron - Universal Code Scanner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP 3.12.5 with Free Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div class="loading-app">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Loading Scantron...</div>
+        </div>
+    </div>
+    <script src="elm.js"></script>
+    <script>
+        var app = Elm.Main.init({
+            node: document.getElementById('app')
+        });
+        
+        // WebSocket connection for real-time updates
+        var wsUrl = (window.location.protocol === 'https:' ? 'wss:' : 'ws:') + 
+                   '//' + window.location.host + '/api/v1/ws';
+        var websocket = null;
+        
+        function connectWebSocket() {
+            try {
+                websocket = new WebSocket(wsUrl);
+                
+                websocket.onopen = function(event) {
+                    // WebSocket connected successfully
+                    // Send subscription message
+                    websocket.send(JSON.stringify({
+                        type: 'subscribe',
+                        channel: 'scans'
+                    }));
+                };
+                
+                websocket.onmessage = function(event) {
+                    app.ports.websocketMessage.send(event.data);
+                };
+                
+                websocket.onclose = function(event) {
+                    // WebSocket disconnected
+                    // Retry connection after 3 seconds
+                    setTimeout(connectWebSocket, 3000);
+                };
+                
+                websocket.onerror = function(error) {
+                    console.error('WebSocket error:', error);
+                };
+                
+            } catch (error) {
+                console.error('Failed to connect WebSocket:', error);
+                setTimeout(connectWebSocket, 3000);
+            }
+        }
+        
+        // Start WebSocket connection
+        connectWebSocket();
+        
+        // GSAP Animation Ports - Connect Elm to GSAP
+        if (app.ports.triggerPageTransition) {
+            app.ports.triggerPageTransition.subscribe(function(pageSelector) {
+                if (window.gsapAnimations) {
+                    window.gsapAnimations.transitionTo(pageSelector);
+                }
+            });
+        }
+        
+        if (app.ports.triggerTextReveal) {
+            app.ports.triggerTextReveal.subscribe(function(data) {
+                if (window.gsapAnimations) {
+                    window.gsapAnimations.revealText(data.selector, data.options);
+                }
+            });
+        }
+        
+        if (app.ports.refreshAnimations) {
+            app.ports.refreshAnimations.subscribe(function() {
+                if (window.gsapAnimations) {
+                    window.gsapAnimations.refresh();
+                }
+            });
+        }
+        
+        if (app.ports.animateIn) {
+            app.ports.animateIn.subscribe(function(data) {
+                if (window.gsapAnimations) {
+                    window.gsapAnimations.animateIn(data.selector, data.options);
+                }
+            });
+        }
+        
+        if (app.ports.animateOut) {
+            app.ports.animateOut.subscribe(function(data) {
+                if (window.gsapAnimations) {
+                    window.gsapAnimations.animateOut(data.selector, data.options);
+                }
+            });
+        }
+        
+        if (app.ports.animateProfiles) {
+            app.ports.animateProfiles.subscribe(function() {
+                if (window.gsapAnimations) {
+                    window.gsapAnimations.animateProfiles();
+                }
+            });
+        }
+        
+        // Handle page cleanup
+        window.addEventListener('beforeunload', function() {
+            if (websocket) {
+                websocket.close();
+            }
+            if (window.ScantronAnimations) {
+                window.ScantronAnimations.cleanup();
+            }
+        });
+    </script>
+    
+    <!-- Scantron Animation System -->
+    <script src="gsap-animations.js"></script>
+</body>
+</html>

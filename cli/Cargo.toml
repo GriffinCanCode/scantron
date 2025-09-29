@@ -1,0 +1,62 @@
+[package]
+name = "scantron"
+version = "0.1.0"
+edition = "2021"
+authors = ["Scantron Team"]
+description = "Fast CLI for the Scantron universal code scanner"
+license = "MIT"
+
+[[bin]]
+name = "scantron"
+path = "src/main.rs"
+
+[dependencies]
+# CLI argument parsing - using latest Clap with improved derive features
+clap = { version = "4.5", features = ["derive", "env", "wrap_help", "unicode", "color"] }
+
+# HTTP client for backend communication
+reqwest = { version = "0.12", features = ["json", "stream"] }
+tokio = { version = "1.0", features = ["full"] }
+
+# JSON serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Modern terminal UI and output formatting
+ratatui = "0.28"  # Modern TUI library (successor to tui-rs)
+crossterm = "0.28"  # Cross-platform terminal manipulation
+comfy-table = "7.0"
+colored = "3.0"  # Updated to latest version
+indicatif = "0.18"  # Modern progress bars with better features
+console = "0.15"  # Additional terminal utilities
+
+# WebSocket for real-time updates  
+tokio-tungstenite = "0.28"  # Updated to latest
+futures-util = "0.3"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "2.0"  # Updated to v2 with improved features
+
+# File operations
+walkdir = "2.4"
+glob = "0.3"
+
+# Process management
+sysinfo = "0.37"  # Updated to latest
+
+# Configuration and directories
+dirs = "6.0"  # Updated to latest
+config = "0.15"  # Better configuration management
+
+# Enhanced CLI experience
+clap_complete = "4.5"  # Shell completions
+tracing = "0.1"  # Better logging
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }  # Log formatting
+atty = "0.2"  # Terminal detection
+
+# Performance and utilities
+dashmap = "6.0"  # Concurrent hash maps
+rayon = "1.10"  # Data parallelism
+tokio-stream = "0.1"  # Stream utilities
+url = "2.5"  # URL parsing for WebSocket connections

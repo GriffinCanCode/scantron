@@ -1,0 +1,1 @@
+{"file_filter":{"exclude":["*.log"],"include":["*.txt"]},"id":"0609a3e1-a68a-43fb-bdd8-66b6f50f068b","updated_at":1759096724068,"description":"Test profile for integration testing","name":"Integration Test Profile","extractors":[],"created_at":1759096724068,"patterns":[{"name":"password_pattern","regex":"password=\\w+","flags":"gi"}]}
