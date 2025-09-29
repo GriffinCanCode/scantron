@@ -2,9 +2,19 @@
 name = "scantron"
 version = "0.1.0"
 edition = "2021"
-authors = ["Scantron Team"]
-description = "Fast CLI for the Scantron universal code scanner"
+authors = ["Griffin <griffincancode@gmail.com>"]
+description = "Universal code scanner CLI - requires full Scantron installation with Perl backend. Clone github.com/GriffinCanCode/scantron for complete setup"
+readme = "../README.md"
+homepage = "https://github.com/GriffinCanCode/scantron"
+repository = "https://github.com/GriffinCanCode/scantron"
 license = "MIT"
+keywords = ["scanner", "security", "devops", "cli", "audit", "grep"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = [
+    "target/",
+    "*.log",
+    ".DS_Store"
+]
 
 [[bin]]
 name = "scantron"
